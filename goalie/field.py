@@ -126,6 +126,7 @@ class Field:
             self.vfamily,
             self.vdegree,
             self.variant,
+            None,
         )
 
         if self.vector:
