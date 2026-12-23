@@ -528,7 +528,8 @@ class AdjointMeshSeq(MeshSeq):
             else:
                 for fieldname in self.solution_names:
                     checkpoint[fieldname].block_variable.adj_value = self._transfer(
-                        seeds[fieldname], self.function_spaces[fieldname][i]
+                        seeds[fieldname],
+                        firedrake.Cofunction(self.function_spaces[fieldname][i].dual()),
                     )
 
             # Update adjoint solver kwargs
