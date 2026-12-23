@@ -150,7 +150,7 @@ class MeshSeq:
         :rtype: :class:`list` of :class:`int`\s
         """
         comm = firedrake.COMM_WORLD
-        return [comm.allreduce(mesh.coordinates.cell_set.size) for mesh in self]
+        return [comm.allreduce(mesh.cells.owned.local_size) for mesh in self]
 
     def count_vertices(self):
         r"""
@@ -160,7 +160,7 @@ class MeshSeq:
         :rtype: :class:`list` of :class:`int`\s
         """
         comm = firedrake.COMM_WORLD
-        return [comm.allreduce(mesh.coordinates.node_set.size) for mesh in self]
+        return [comm.allreduce(mesh.vertices.owned.local_size) for mesh in self]
 
     def _reset_counts(self):
         """
