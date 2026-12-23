@@ -21,7 +21,7 @@ class TestBessel(unittest.TestCase):
     def test_bessi0_ufl_type_error(self):
         with self.assertRaises(TypeError) as cm:
             bessi0(UnitTriangleMesh())
-        msg = "Expected UFL Expr, not '<class 'firedrake.mesh.MeshGeometry'>'."
+        msg = "Expected UFL Expr, not '<class 'firedrake.mesh.geometry.MeshGeometry'>'."
         self.assertEqual(str(cm.exception), msg)
 
     def test_bessi0_numpy(self):
@@ -37,7 +37,7 @@ class TestBessel(unittest.TestCase):
     def test_bessk0_ufl_type_error(self):
         with self.assertRaises(TypeError) as cm:
             bessk0(UnitTriangleMesh())
-        msg = "Expected UFL Expr, not '<class 'firedrake.mesh.MeshGeometry'>'."
+        msg = "Expected UFL Expr, not '<class 'firedrake.mesh.geometry.MeshGeometry'>'."
         self.assertEqual(str(cm.exception), msg)
 
     def test_bessk0_numpy(self):
