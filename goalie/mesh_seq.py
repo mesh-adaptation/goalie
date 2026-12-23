@@ -355,8 +355,10 @@ class MeshSeq:
                 assert hasattr(solver_gen, "__next__"), "solver should yield"
                 if logger.level == DEBUG:
                     next(solver_gen)
-                    f, f_ = self.field_functions[next(iter(self.field_functions))]
-                    if np.array_equal(f.dat.data_ro, f_.dat.data_ro):
+                    sol = self.field_functions[next(iter(self.field_functions))]
+                    if isinstance(sol, tuple) and np.array_equal(
+                        sol[0].dat.data_ro, sol[1].dat.data_ro
+                    ):
                         self.debug(
                             "Current and lagged solutions are equal. Does the"
                             " solver yield before updating lagged solutions?"
