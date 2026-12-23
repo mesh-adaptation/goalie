@@ -180,9 +180,7 @@ class MeshSeq:
         """
         # TODO #122: Refactor to use the set method
         if not isinstance(meshes, list):
-            meshes = [
-                firedrake.Mesh(meshes.coordinates) for subinterval in self.subintervals
-            ]
+            meshes = [meshes for subinterval in self.subintervals]
         self.meshes = meshes
         dim = np.array([mesh.topological_dimension for mesh in meshes])
         if dim.min() != dim.max():
