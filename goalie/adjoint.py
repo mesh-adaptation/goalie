@@ -527,10 +527,11 @@ class AdjointMeshSeq(MeshSeq):
                     pyadjoint.pause_annotation()
             else:
                 for fieldname in self.solution_names:
-                    checkpoint[fieldname].block_variable.adj_value = self._transfer(
-                        seeds[fieldname],
-                        firedrake.Cofunction(self.function_spaces[fieldname][i].dual()),
+                    adj_value = firedrake.Cofunction(
+                        self.function_spaces[fieldname][i].dual()
                     )
+                    adj_value.assign(seeds[fieldname])
+                    checkpoint[fieldname].block_variable.adj_value = adj_value
 
             # Update adjoint solver kwargs
             for fieldname in self.solution_names:
