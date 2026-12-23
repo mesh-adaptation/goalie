@@ -1,5 +1,5 @@
 import pytest
-from firedrake.utility_meshes import UnitCubeMesh, UnitSquareMesh
+from firedrake import UnitCubeMesh, UnitSquareMesh
 from pyop3.mpi import COMM_WORLD
 
 from goalie.field import Field

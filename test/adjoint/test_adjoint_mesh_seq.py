@@ -15,7 +15,7 @@ from firedrake.function import Function
 from firedrake.functionspace import FunctionSpace
 from firedrake.solving import solve
 from firedrake.ufl_expr import TestFunction, TrialFunction
-from firedrake.utility_meshes import UnitSquareMesh, UnitTriangleMesh
+from firedrake import UnitSquareMesh, UnitTriangleMesh
 from parameterized import parameterized
 from pyadjoint.block_variable import BlockVariable
 

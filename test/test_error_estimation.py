@@ -5,7 +5,7 @@ import ufl
 from firedrake.function import Function
 from firedrake.functionspace import FunctionSpace
 from firedrake.ufl_expr import TestFunction, TrialFunction
-from firedrake.utility_meshes import UnitSquareMesh, UnitTriangleMesh
+from firedrake import UnitSquareMesh, UnitTriangleMesh
 from parameterized import parameterized
 
 from goalie.error_estimation import (

@@ -11,7 +11,7 @@ from firedrake.function import Function
 from firedrake.functionspace import FunctionSpace
 from firedrake.solving import solve
 from firedrake.ufl_expr import TestFunction
-from firedrake.utility_meshes import UnitIntervalMesh
+from firedrake import UnitIntervalMesh
 from parameterized import parameterized
 
 from goalie.adjoint import AdjointMeshSeq, annotate_qoi

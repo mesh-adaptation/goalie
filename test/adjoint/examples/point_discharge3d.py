@@ -23,7 +23,7 @@ from firedrake.function import Function
 from firedrake.functionspace import FunctionSpace
 from firedrake.solving import solve
 from firedrake.ufl_expr import CellSize, TestFunction
-from firedrake.utility_meshes import BoxMesh
+from firedrake import BoxMesh
 
 from goalie.field import Field
 from goalie.math import bessk0

@@ -13,7 +13,7 @@ from firedrake.function import Function
 from firedrake.functionspace import FunctionSpace
 from firedrake.solving import solve
 from firedrake.ufl_expr import TestFunction
-from firedrake.utility_meshes import UnitSquareMesh
+from firedrake import UnitSquareMesh
 
 from goalie.field import Field
 

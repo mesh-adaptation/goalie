@@ -4,7 +4,7 @@ from finat.ufl import (
     VectorElement,
 )
 from firedrake.functionspace import FunctionSpace, make_scalar_element
-from firedrake.utility_meshes import UnitIntervalMesh
+from firedrake import UnitIntervalMesh
 
 
 class Field:
