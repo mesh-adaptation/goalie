@@ -331,7 +331,12 @@ class MeshSeq:
         # Update kwargs with those specified by the user
         transfer_kwargs = kwargs.copy()
         transfer_kwargs.update(self._transfer_kwargs)
-        return transfer(source, target_space, self._transfer_method, **transfer_kwargs)
+        if isinstance(target_space, (firedrake.Function, firedrake.Cofunction)):
+            target = target_space
+        else:
+            target = firedrake.Function(target_space)
+        transfer(source, target, self._transfer_method, **transfer_kwargs)
+        return target
 
     def _outputs_consistent(self):
         """
