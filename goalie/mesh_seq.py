@@ -193,12 +193,14 @@ class MeshSeq:
             for i, mesh in enumerate(meshes):
                 nc = self.element_counts[0][i]
                 nv = self.vertex_counts[0][i]
-                qm = QualityMeasure(mesh)
-                ar = qm("aspect_ratio")
-                mar = function_data_max(ar)
-                self.debug(
-                    f"{i}: {nc:7d} cells, {nv:7d} vertices,  max aspect ratio {mar:.2f}"
-                )
+                self.debug(f"{i}: {nc:7d} cells, {nv:7d} vertices")
+                # TODO: Re-enable 3D quality once
+                # https://github.com/mesh-adaptation/adapt_common/pull/27 merged
+                if self.dim == 2:
+                    qm = QualityMeasure(mesh)
+                    ar = qm("aspect_ratio")
+                    mar = function_data_max(ar)
+                    self.debug(f"{i}: max aspect ratio {mar:.2f}")
             debug(100 * "-")
 
     def plot(self, fig=None, axes=None, **kwargs):
