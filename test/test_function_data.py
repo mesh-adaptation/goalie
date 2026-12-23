@@ -7,10 +7,10 @@ import os
 import unittest
 from tempfile import TemporaryDirectory
 
+from firedrake import UnitTriangleMesh
 from firedrake.function import Function
 from firedrake.functionspace import FunctionSpace
 from firedrake.mg.mesh import MeshHierarchy
-from firedrake import UnitTriangleMesh
 
 from goalie.field import Field
 from goalie.function_data import AdjointSolutionData, ForwardSolutionData, IndicatorData

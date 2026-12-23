@@ -9,11 +9,11 @@ Code here is based on that found at
 
 import ufl
 from finat.ufl import FiniteElement, VectorElement
+from firedrake import UnitSquareMesh
 from firedrake.function import Function
 from firedrake.functionspace import FunctionSpace
 from firedrake.solving import solve
 from firedrake.ufl_expr import TestFunction
-from firedrake import UnitSquareMesh
 
 from goalie.field import Field
 

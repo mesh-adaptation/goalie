@@ -2,10 +2,10 @@ import unittest
 
 import numpy as np
 import ufl
+from firedrake import UnitSquareMesh, UnitTriangleMesh
 from firedrake.function import Function
 from firedrake.functionspace import FunctionSpace
 from firedrake.ufl_expr import TestFunction, TrialFunction
-from firedrake import UnitSquareMesh, UnitTriangleMesh
 from parameterized import parameterized
 
 from goalie.error_estimation import (

@@ -4,9 +4,9 @@ from unittest.mock import MagicMock, patch
 
 import numpy as np
 import ufl
+from firedrake import UnitSquareMesh, UnitTriangleMesh
 from firedrake.function import Function
 from firedrake.functionspace import FunctionSpace
-from firedrake import UnitSquareMesh, UnitTriangleMesh
 from parameterized import parameterized
 
 from goalie.adjoint import AdjointMeshSeq

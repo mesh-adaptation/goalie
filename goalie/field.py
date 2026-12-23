@@ -3,8 +3,8 @@ from finat.ufl import (
     FiniteElementBase,
     VectorElement,
 )
-from firedrake.functionspace import FunctionSpace, make_scalar_element
 from firedrake import UnitIntervalMesh
+from firedrake.functionspace import FunctionSpace, make_scalar_element
 
 
 class Field:

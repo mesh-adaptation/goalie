@@ -6,12 +6,12 @@ import unittest
 
 import numpy as np
 import ufl
+from firedrake import UnitIntervalMesh
 from firedrake.constant import Constant
 from firedrake.function import Function
 from firedrake.functionspace import FunctionSpace
 from firedrake.solving import solve
 from firedrake.ufl_expr import TestFunction
-from firedrake import UnitIntervalMesh
 from parameterized import parameterized
 
 from goalie.adjoint import AdjointMeshSeq, annotate_qoi
