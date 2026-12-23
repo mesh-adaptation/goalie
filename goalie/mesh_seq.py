@@ -353,7 +353,7 @@ class MeshSeq:
                 self._reinitialise_fields(self.get_initial_condition())
                 solver_gen = method_map()(0)
                 assert hasattr(solver_gen, "__next__"), "solver should yield"
-                if logger.level == DEBUG:
+                if logger.level == DEBUG and len(self.field_functions) > 0:
                     next(solver_gen)
                     sol = self.field_functions[next(iter(self.field_functions))]
                     if isinstance(sol, tuple) and np.array_equal(
