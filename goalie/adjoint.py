@@ -529,7 +529,7 @@ class AdjointMeshSeq(MeshSeq):
                 for fieldname in self.solution_names:
                     seed = seeds[fieldname]
                     target_space = self.function_spaces[fieldname][i]
-                    if seed.function_space().mesh() is target_space.mesh():
+                    if seed.function_space().mesh() == target_space.mesh():
                         adj_value = firedrake.Cofunction(target_space.dual())
                         adj_value.assign(seed)
                     else:
