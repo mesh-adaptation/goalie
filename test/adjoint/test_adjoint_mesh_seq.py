@@ -9,13 +9,13 @@ from unittest.mock import patch
 import pyadjoint
 import pytest
 import ufl
-from animate.utility import norm
+from adapt_common.norms import norm
 from finat.ufl import FiniteElement, VectorElement
+from firedrake import UnitSquareMesh, UnitTriangleMesh
 from firedrake.function import Function
 from firedrake.functionspace import FunctionSpace
 from firedrake.solving import solve
 from firedrake.ufl_expr import TestFunction, TrialFunction
-from firedrake.utility_meshes import UnitSquareMesh, UnitTriangleMesh
 from parameterized import parameterized
 from pyadjoint.block_variable import BlockVariable
 

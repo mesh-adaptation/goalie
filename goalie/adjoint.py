@@ -6,7 +6,7 @@ from functools import wraps
 
 import firedrake
 import numpy as np
-from animate.utility import norm
+from adapt_common.norms import norm
 from firedrake.adjoint import pyadjoint
 from firedrake.adjoint_utils.solving import get_solve_blocks
 from firedrake.petsc import PETSc
@@ -527,9 +527,16 @@ class AdjointMeshSeq(MeshSeq):
                     pyadjoint.pause_annotation()
             else:
                 for fieldname in self.solution_names:
-                    checkpoint[fieldname].block_variable.adj_value = self._transfer(
-                        seeds[fieldname], self.function_spaces[fieldname][i]
-                    )
+                    seed = seeds[fieldname]
+                    target_space = self.function_spaces[fieldname][i]
+                    if seed.function_space().mesh() == target_space.mesh():
+                        adj_value = firedrake.Cofunction(target_space.dual())
+                        adj_value.assign(seed)
+                    else:
+                        adj_value = self._transfer(
+                            seed, firedrake.Cofunction(target_space.dual())
+                        )
+                    checkpoint[fieldname].block_variable.adj_value = adj_value
 
             # Update adjoint solver kwargs
             for fieldname in self.solution_names:

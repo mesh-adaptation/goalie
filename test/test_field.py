@@ -2,7 +2,7 @@ import unittest
 
 import ufl
 from finat.ufl import FiniteElement
-from firedrake.utility_meshes import UnitIntervalMesh, UnitTriangleMesh
+from firedrake import UnitIntervalMesh, UnitTriangleMesh
 
 from goalie.field import Field
 

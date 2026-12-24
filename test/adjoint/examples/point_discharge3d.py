@@ -17,13 +17,13 @@ meaning the effectivity index can be computed.
 import numpy as np
 import ufl
 from finat.ufl import FiniteElement
+from firedrake import BoxMesh
 from firedrake.assemble import assemble
 from firedrake.bcs import DirichletBC
 from firedrake.function import Function
 from firedrake.functionspace import FunctionSpace
 from firedrake.solving import solve
 from firedrake.ufl_expr import CellSize, TestFunction
-from firedrake.utility_meshes import BoxMesh
 
 from goalie.field import Field
 from goalie.math import bessk0

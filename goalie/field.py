@@ -3,8 +3,8 @@ from finat.ufl import (
     FiniteElementBase,
     VectorElement,
 )
+from firedrake import UnitIntervalMesh
 from firedrake.functionspace import FunctionSpace, make_scalar_element
-from firedrake.utility_meshes import UnitIntervalMesh
 
 
 class Field:
@@ -126,6 +126,7 @@ class Field:
             self.vfamily,
             self.vdegree,
             self.variant,
+            None,
         )
 
         if self.vector:

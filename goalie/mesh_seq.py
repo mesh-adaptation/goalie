@@ -6,9 +6,9 @@ from collections.abc import Iterable
 
 import firedrake
 import numpy as np
+from adapt_common.quality import QualityMeasure
+from adapt_common.reduction import function_data_max
 from animate.interpolation import transfer
-from animate.quality import QualityMeasure
-from animate.utility import Mesh, function_data_max
 from firedrake.adjoint import pyadjoint
 from firedrake.mesh import MeshSequenceGeometry
 from firedrake.petsc import PETSc
@@ -150,7 +150,7 @@ class MeshSeq:
         :rtype: :class:`list` of :class:`int`\s
         """
         comm = firedrake.COMM_WORLD
-        return [comm.allreduce(mesh.coordinates.cell_set.size) for mesh in self]
+        return [comm.allreduce(mesh.cells.owned.local_size) for mesh in self]
 
     def count_vertices(self):
         r"""
@@ -160,7 +160,7 @@ class MeshSeq:
         :rtype: :class:`list` of :class:`int`\s
         """
         comm = firedrake.COMM_WORLD
-        return [comm.allreduce(mesh.coordinates.node_set.size) for mesh in self]
+        return [comm.allreduce(mesh.vertices.owned.local_size) for mesh in self]
 
     def _reset_counts(self):
         """
@@ -180,7 +180,7 @@ class MeshSeq:
         """
         # TODO #122: Refactor to use the set method
         if not isinstance(meshes, list):
-            meshes = [Mesh(meshes) for subinterval in self.subintervals]
+            meshes = [meshes for subinterval in self.subintervals]
         self.meshes = meshes
         dim = np.array([mesh.topological_dimension for mesh in meshes])
         if dim.min() != dim.max():
@@ -191,12 +191,14 @@ class MeshSeq:
             for i, mesh in enumerate(meshes):
                 nc = self.element_counts[0][i]
                 nv = self.vertex_counts[0][i]
-                qm = QualityMeasure(mesh)
-                ar = qm("aspect_ratio")
-                mar = function_data_max(ar)
-                self.debug(
-                    f"{i}: {nc:7d} cells, {nv:7d} vertices,  max aspect ratio {mar:.2f}"
-                )
+                self.debug(f"{i}: {nc:7d} cells, {nv:7d} vertices")
+                # TODO: Re-enable 3D quality once
+                # https://github.com/mesh-adaptation/adapt_common/pull/27 merged
+                if self.dim == 2:
+                    qm = QualityMeasure(mesh)
+                    ar = qm("aspect_ratio")
+                    mar = function_data_max(ar)
+                    self.debug(f"{i}: max aspect ratio {mar:.2f}")
             debug(100 * "-")
 
     def plot(self, fig=None, axes=None, **kwargs):
@@ -329,7 +331,12 @@ class MeshSeq:
         # Update kwargs with those specified by the user
         transfer_kwargs = kwargs.copy()
         transfer_kwargs.update(self._transfer_kwargs)
-        return transfer(source, target_space, self._transfer_method, **transfer_kwargs)
+        if isinstance(target_space, (firedrake.Function, firedrake.Cofunction)):
+            target = target_space
+        else:
+            target = firedrake.Function(target_space)
+        transfer(source, target, self._transfer_method, **transfer_kwargs)
+        return target
 
     def _outputs_consistent(self):
         """
@@ -346,10 +353,12 @@ class MeshSeq:
                 self._reinitialise_fields(self.get_initial_condition())
                 solver_gen = method_map()(0)
                 assert hasattr(solver_gen, "__next__"), "solver should yield"
-                if logger.level == DEBUG:
+                if logger.level == DEBUG and len(self.field_functions) > 0:
                     next(solver_gen)
-                    f, f_ = self.field_functions[next(iter(self.field_functions))]
-                    if np.array_equal(f.dat.data_ro, f_.dat.data_ro):
+                    sol = self.field_functions[next(iter(self.field_functions))]
+                    if isinstance(sol, tuple) and np.array_equal(
+                        sol[0].dat.data_ro, sol[1].dat.data_ro
+                    ):
                         self.debug(
                             "Current and lagged solutions are equal. Does the"
                             " solver yield before updating lagged solutions?"

@@ -2,9 +2,9 @@ import unittest
 
 import numpy as np
 import ufl
+from firedrake import UnitSquareMesh
 from firedrake.function import Function
 from firedrake.functionspace import FunctionSpace
-from firedrake.utility_meshes import UnitSquareMesh
 
 from goalie.adjoint import AdjointMeshSeq, annotate_qoi
 from goalie.field import Field
